@@ -2,8 +2,8 @@
 Contributors: strangerstudios
 Tags: pmpro, paid memberships pro, discount codes, group codes, group discount
 Requires at least: 5.0
-Tested up to: 7.1
-Stable tag: 0.5.2
+Tested up to: 7.2
+Stable tag: 0.5.3
 
 Adds features to PMPro to better manage grouped discount codes or large numbers of discount codes.
 
@@ -30,6 +30,9 @@ The "parent" code should be kept private with unlimited uses.
 Please post it in the issues section of GitHub and we'll fix it as soon as we can. Thanks for helping. https://github.com/strangerstudios/pmpro-group-discount-codes/issues
 
 == Changelog ==
+= 0.5.3 - 2026-12-09 =
+* BUG FIX: Fixed an issue where group codes containing uppercase letters could not be used at checkout when the group codes table used a case-sensitive collation. #24 (@dwanjuki)
+
 = 0.5.2 - 2026-09-29 =
 * SECURITY: Improved sanitization and escaping throughout the plugin to resolve Plugin Check security findings. #22 (@dparker1005)
 * BUG FIX: Fixed group codes containing quotes being saved with a stray backslash. #22 (@dparker1005)

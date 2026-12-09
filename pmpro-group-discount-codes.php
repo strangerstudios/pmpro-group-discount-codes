@@ -175,8 +175,9 @@ function pmpro_groupcodes_getGroupCode( $group_code ) {
 	$row = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM $wpdb->pmpro_group_discount_codes WHERE code = %s LIMIT 1", $group_code ) );
 
 	// Fall back to a case-insensitive match so lookups work even when the column uses a case-sensitive collation (e.g. utf8mb4_bin).
+	// Case-sensitive tables can hold codes that differ only by case, so prefer unused codes, then the oldest, for a deterministic result.
 	if ( empty( $row ) ) {
-		$row = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM $wpdb->pmpro_group_discount_codes WHERE LOWER(code) = %s LIMIT 1", strtolower( $group_code ) ) );
+		$row = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM $wpdb->pmpro_group_discount_codes WHERE LOWER(code) = %s ORDER BY (order_id > 0), id LIMIT 1", strtolower( $group_code ) ) );
 	}
 
 	return $row;

@@ -168,7 +168,18 @@ add_action( 'pmpro_delete_discount_code', 'pmpro_groupcodes_pmpro_delete_discoun
  */
 function pmpro_groupcodes_getGroupCode( $group_code ) {
 	global $wpdb;
-	return $wpdb->get_row( $wpdb->prepare( "SELECT * FROM $wpdb->pmpro_group_discount_codes WHERE code = %s LIMIT 1", strtolower( trim( $group_code ) ) ) );
+
+	$group_code = trim( $group_code );
+
+	// Try an exact match first so the unique index on `code` can be used.
+	$row = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM $wpdb->pmpro_group_discount_codes WHERE code = %s LIMIT 1", $group_code ) );
+
+	// Fall back to a case-insensitive match so lookups work even when the column uses a case-sensitive collation (e.g. utf8mb4_bin).
+	if ( empty( $row ) ) {
+		$row = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM $wpdb->pmpro_group_discount_codes WHERE LOWER(code) = %s LIMIT 1", strtolower( $group_code ) ) );
+	}
+
+	return $row;
 }
 
 /**
